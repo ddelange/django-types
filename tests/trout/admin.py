@@ -1,4 +1,6 @@
 from collections.abc import Callable
+from datetime import date
+from typing import Any
 
 from django.contrib import admin
 from django.contrib.admin.filters import EmptyFieldListFilter
@@ -53,3 +55,11 @@ def filter_from_query_string(request: HttpRequest, model_admin: admin.ModelAdmin
 
 def filter_params(changelist: ChangeList) -> None:
     assert_type(changelist.get_filters_params(), dict[str, list[str]])
+
+
+class InitialDataAdmin(admin.ModelAdmin[IndexModel]):
+    def get_changeform_initial_data(self, request: HttpRequest) -> dict[str, Any]:
+        # The add form takes any Python value as a field's initial value, not only query string text.
+        initial = super().get_changeform_initial_data(request)
+        initial["pub_date"] = date(2026, 1, 1)
+        return initial
