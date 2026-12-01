@@ -5,6 +5,7 @@ from uuid import UUID
 from django.db import models
 from django.db.models.base import Model
 from django.db.models.deletion import Collector
+from django.db.models.expressions import Func
 from django.db.models.fields import _GT, _ST, Field
 from django.db.models.fields.mixins import FieldCacheMixin
 from django.db.models.fields.related_descriptors import (
@@ -190,6 +191,7 @@ class ForeignKey(Generic[_M], ForeignObject[_M]):
         null: Literal[False] = False,
         db_index: bool = ...,
         default: _M | Callable[[], _M] = ...,
+        db_default: Any | Func = ...,
         editable: bool = ...,
         auto_created: bool = ...,
         serialize: bool = ...,
@@ -226,6 +228,7 @@ class ForeignKey(Generic[_M], ForeignObject[_M]):
         null: Literal[True],
         db_index: bool = ...,
         default: _M | Callable[[], _M | None] | None = ...,
+        db_default: Any | Func = ...,
         editable: bool = ...,
         auto_created: bool = ...,
         serialize: bool = ...,
@@ -278,6 +281,7 @@ class OneToOneField(Generic[_M], ForeignKey[_M]):
         null: Literal[False] = False,
         db_index: bool = ...,
         default: _M | Callable[[], _M] = ...,
+        db_default: Any | Func = ...,
         editable: bool = ...,
         auto_created: bool = ...,
         serialize: bool = ...,
@@ -314,6 +318,7 @@ class OneToOneField(Generic[_M], ForeignKey[_M]):
         null: Literal[True],
         db_index: bool = ...,
         default: _M | Callable[[], _M | None] | None = ...,
+        db_default: Any | Func = ...,
         editable: bool = ...,
         auto_created: bool = ...,
         serialize: bool = ...,

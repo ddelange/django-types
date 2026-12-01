@@ -5,6 +5,7 @@ from django.core.files.base import File
 from django.core.files.images import ImageFile
 from django.core.files.storage import FileSystemStorage, Storage
 from django.db.models.base import Model
+from django.db.models.expressions import Func
 from django.db.models.fields import (
     _GT,
     Field,
@@ -54,6 +55,7 @@ class FileField(Field[File | str | FileDescriptor, FileDescriptor]):
         null: bool = ...,
         db_index: bool = ...,
         default: _GT | Callable[[], _GT] | None = ...,
+        db_default: str | Func | None = ...,
         editable: bool = ...,
         auto_created: bool = ...,
         serialize: bool = ...,
@@ -105,6 +107,7 @@ class ImageField(FileField):
         null: bool = ...,
         db_index: bool = ...,
         default: _GT | Callable[[], _GT] | None = ...,
+        db_default: str | Func | None = ...,
         editable: bool = ...,
         auto_created: bool = ...,
         serialize: bool = ...,
