@@ -10,7 +10,7 @@ from django.http import HttpRequest
 from django.http.response import HttpResponseBase
 from typing_extensions import assert_type
 
-from .models import IndexModel
+from .models import Comment, IndexModel, Post
 
 
 @admin.register(IndexModel)
@@ -63,3 +63,11 @@ class InitialDataAdmin(admin.ModelAdmin[IndexModel]):
         initial = super().get_changeform_initial_data(request)
         initial["pub_date"] = date(2026, 1, 1)
         return initial
+
+
+class CommentInline(admin.TabularInline[Comment, Post]):
+    model = Comment
+
+    def has_change_permission(self, request: HttpRequest, obj: Post | None = None) -> bool:
+        # Django passes the parent object being edited, not an inline row.
+        return obj is not None
