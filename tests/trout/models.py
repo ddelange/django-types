@@ -325,6 +325,12 @@ def process_non_nullable(
     ...
 
 
+def replace_attachment(comment: Comment) -> None:
+    # A FileField takes a stored path, a File, or None, which clears it.
+    comment.attachment_with_db_default = "attachments/a.txt"
+    comment.attachment_with_db_default = None
+
+
 def main() -> None:
     client = Client()
 
