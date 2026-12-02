@@ -69,26 +69,26 @@ class ManyToManyRelatedManager(Generic[_T, _V], Manager[_T]):
     def __call__(self, *, manager: str) -> ManyToManyRelatedManager[_T, _V]: ...
     def add(
         self,
-        *objs: QuerySet[_T] | _T | _V,
+        *objs: QuerySet[_T] | _T | _V | int,
         through_defaults: MutableMapping[str, Any] = ...,
     ) -> None: ...
     async def aadd(
         self,
-        *objs: QuerySet[_T] | _T | _V,
+        *objs: QuerySet[_T] | _T | _V | int,
         through_defaults: MutableMapping[str, Any] = ...,
     ) -> None: ...
-    def remove(self, *objs: QuerySet[_T] | _T | _V) -> None: ...
-    async def aremove(self, *objs: QuerySet[_T] | _T | _V) -> None: ...
+    def remove(self, *objs: QuerySet[_T] | _T | _V | int) -> None: ...
+    async def aremove(self, *objs: QuerySet[_T] | _T | _V | int) -> None: ...
     def set(
         self,
-        objs: QuerySet[_T] | Iterable[_T],
+        objs: QuerySet[_T] | Iterable[_T | int],
         *,
         clear: bool = ...,
         through_defaults: MutableMapping[str, Any] = ...,
     ) -> None: ...
     async def aset(
         self,
-        objs: QuerySet[_T] | Iterable[_T],
+        objs: QuerySet[_T] | Iterable[_T | int],
         *,
         clear: bool = ...,
         through_defaults: MutableMapping[str, Any] = ...,
