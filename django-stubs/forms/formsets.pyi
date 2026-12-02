@@ -21,6 +21,7 @@ _BaseFormT = TypeVar("_BaseFormT", bound=BaseForm)
 class ManagementForm(Form): ...
 
 class BaseFormSet(Generic[_BaseFormT], RenderableFormMixin):
+    form: type[_BaseFormT]
     deletion_widget: type[CheckboxInput]
     ordering_widget: type[NumberInput]
     default_error_messages: dict[str, str]
