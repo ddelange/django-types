@@ -3,7 +3,7 @@ import ipaddress
 import uuid
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from datetime import date, datetime, time, timedelta
-from typing import Any, Generic, Literal, TypeAlias, TypeVar, overload
+from typing import Any, ClassVar, Generic, Literal, TypeAlias, TypeVar, overload
 
 from django.core.checks import CheckMessage
 from django.core.exceptions import FieldDoesNotExist as FieldDoesNotExist
@@ -61,6 +61,7 @@ class Field(RegisterLookupMixin, Generic[_ST, _GT]):
     column: str
     default: Any
     db_default: Any
+    non_db_attrs: ClassVar[tuple[str, ...]]
     error_messages: _ErrorMessagesToOverride
     def __set__(self, instance: Any, value: _ST) -> None: ...
     # class access
