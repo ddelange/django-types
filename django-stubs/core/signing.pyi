@@ -19,14 +19,14 @@ class JSONSerializer:
 
 def dumps(
     obj: Any,
-    key: None = ...,
+    key: str | None = ...,
     salt: str = ...,
     serializer: type[Serializer] = ...,
     compress: bool = ...,
 ) -> str: ...
 def loads(
     s: str,
-    key: None = ...,
+    key: str | None = ...,
     salt: str = ...,
     serializer: type[Serializer] = ...,
     max_age: int | timedelta | None = ...,
