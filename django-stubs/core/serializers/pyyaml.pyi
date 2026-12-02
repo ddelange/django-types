@@ -1,5 +1,6 @@
 from typing import Any
 
+from django.core.serializers.python import Deserializer as PythonDeserializer
 from django.core.serializers.python import Serializer as PythonSerializer
 from yaml import CSafeDumper as SafeDumper
 
@@ -13,4 +14,5 @@ class Serializer(PythonSerializer):
     def end_serialization(self) -> None: ...
     def getvalue(self) -> Any: ...
 
-def Deserializer(stream_or_string: Any, **options: Any) -> None: ...
+class Deserializer(PythonDeserializer):
+    def __init__(self, stream_or_string: Any, **options: Any) -> None: ...
