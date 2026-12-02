@@ -26,12 +26,8 @@ class FieldError(Exception): ...
 
 NON_FIELD_ERRORS: str
 
-ValidationErrorMessageArg: TypeAlias = (
-    str
-    | ValidationError
-    | dict[str, ValidationErrorMessageArg]
-    | list[ValidationErrorMessageArg]
-)
+# Accepts arbitrarily nested data structure, which an invariant dict or list cannot spell.
+ValidationErrorMessageArg: TypeAlias = str | ValidationError | dict[str, Any] | list[Any]
 
 class ValidationError(Exception):
     error_dict: dict[str, list[ValidationError]] | None
