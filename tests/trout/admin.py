@@ -71,3 +71,18 @@ class CommentInline(admin.TabularInline[Comment, Post]):
     def has_change_permission(self, request: HttpRequest, obj: Post | None = None) -> bool:
         # Django passes the parent object being edited, not an inline row.
         return obj is not None
+
+
+class PublishedFilter(admin.SimpleListFilter):
+    title = "published"
+    parameter_name = "published"
+
+    def lookups(self, request: HttpRequest, model_admin: admin.ModelAdmin[IndexModel]) -> list[tuple[str, str]]:
+        return [("yes", "Yes")]
+
+    # The changelist lists the choices, so a list is as valid a return as a generator.
+    def choices(self, changelist: ChangeList) -> list[dict[str, str | bool]]:
+        return [{"selected": self.value() is None, "display": "All", "query_string": ""}]
+
+    def queryset(self, request: HttpRequest, queryset: QuerySet[IndexModel]) -> QuerySet[IndexModel]:
+        return queryset
