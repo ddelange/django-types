@@ -41,6 +41,25 @@ class Foo(TestCase):
     assert [r for r in results if r.type == "error"] == []
 
 
+def test_capture_on_commit_callbacks_as_classmethod() -> None:
+    """A fixture helper outside the test method calls it on the class."""
+    results = run_pyright(
+        """\
+from collections.abc import Callable
+from typing import Any
+
+from django.test import TestCase
+
+def run(callbacks: list[Callable[[], Any]]) -> None: ...
+
+def helper() -> None:
+    with TestCase.captureOnCommitCallbacks(execute=True) as callbacks:
+        run(callbacks)
+"""
+    )
+    assert [r for r in results if r.type == "error"] == []
+
+
 def test_storage_handler_is_importable() -> None:
     """Code reads a non-default storage backend by its STORAGES alias."""
     results = run_pyright(
