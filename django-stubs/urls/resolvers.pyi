@@ -1,6 +1,8 @@
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
+from types import ModuleType
 from typing import Any
 
+from django.urls import _AnyURL
 from django.urls.converters import UUIDConverter
 from django.utils.datastructures import MultiValueDict
 
@@ -99,10 +101,10 @@ class URLPattern:
     def resolve(self, path: str) -> ResolverMatch | None: ...
 
 class URLResolver:
-    url_patterns: list[tuple[str, Callable[..., Any]]]
-    urlconf_module: list[tuple[str, Callable[..., Any]]] | None
+    url_patterns: list[_AnyURL]
+    urlconf_module: ModuleType | None | Sequence[_AnyURL]
     pattern: Any = ...
-    urlconf_name: str | None = ...
+    urlconf_name: str | Sequence[_AnyURL] | ModuleType
     callback: None = ...
     default_kwargs: dict[str, Any] = ...
     namespace: str | None = ...
@@ -112,7 +114,7 @@ class URLResolver:
     def __init__(
         self,
         pattern: Any,
-        urlconf_name: str | None,
+        urlconf_name: str | Sequence[_AnyURL] | ModuleType,
         default_kwargs: dict[str, Any] | None = ...,
         app_name: str | None = ...,
         namespace: str | None = ...,
