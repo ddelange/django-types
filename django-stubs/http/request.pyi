@@ -6,6 +6,7 @@ from typing import Any, BinaryIO, Protocol, TypeAlias, overload, type_check_only
 import django.core.files.uploadedfile as uploadedfile
 import django.core.files.uploadhandler as uploadhandler
 from django.contrib.auth.models import _AnyUser
+from django.contrib.messages.storage.base import BaseStorage
 from django.contrib.sessions.backends.base import SessionBase
 from django.contrib.sites.models import Site
 from django.urls import ResolverMatch
@@ -66,6 +67,8 @@ class HttpRequest:
     auser: Callable[[], Awaitable[_AnyUser]]
     # django.middleware.locale.LocaleMiddleware:
     LANGUAGE_CODE: str
+    # django.contrib.messages.middleware.MessageMiddleware
+    _messages: BaseStorage
     # django.contrib.sites.middleware.CurrentSiteMiddleware
     site: Site
     # django.contrib.sessions.middleware.SessionMiddleware
