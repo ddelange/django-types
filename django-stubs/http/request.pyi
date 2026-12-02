@@ -3,6 +3,7 @@ from re import Pattern
 from typing import Any, BinaryIO, TypeAlias, TypeVar, overload
 
 from django.contrib.auth.models import _AnyUser
+from django.contrib.messages.storage.base import BaseStorage
 from django.contrib.sessions.backends.base import SessionBase
 from django.contrib.sites.models import Site
 from django.core.files import uploadedfile, uploadhandler
@@ -101,6 +102,8 @@ class HttpRequest:
     current_app: str
     # django.contrib.auth.middleware.AuthenticationMiddleware:
     user: _AnyUser
+    # django.contrib.messages.middleware.MessageMiddleware
+    _messages: BaseStorage
     # django.contrib.sites.middleware.CurrentSiteMiddleware
     site: Site
     # django.contrib.sessions.middleware.SessionMiddleware
