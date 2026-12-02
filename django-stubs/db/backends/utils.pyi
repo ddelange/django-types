@@ -2,17 +2,30 @@ import types
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from datetime import date, datetime, time
 from decimal import Decimal
-from typing import IO, Any, Literal, TypeAlias
+from typing import IO, Any, Literal, Protocol, TypeAlias, type_check_only
 from uuid import UUID
 
 import psycopg2.extensions
 from django.db.backends.postgresql.base import DatabaseWrapper
 from psycopg2.extensions import Column
+from typing_extensions import Self
 
 logger: Any
 
+# Protocol matching psycopg2.sql.Composable and psycopg.sql.Composable,
+# to avoid depending on either.
+@type_check_only
+class _Composable(Protocol):
+    def as_string(self, context: Any, /) -> str: ...
+    def __add__(self, other: Self, /) -> _Composable: ...
+    def __mul__(self, n: int, /) -> _Composable: ...
+
+_ExecuteQuery: TypeAlias = str | _Composable
+
 # Python types that can be adapted to SQL.
-_Mixed: TypeAlias = None | bool | int | float | Decimal | str | bytes | datetime | UUID
+_Mixed: TypeAlias = (
+    None | bool | int | float | Decimal | str | bytes | date | datetime | UUID
+)
 _SQLType: TypeAlias = _Mixed | Sequence[_Mixed] | Mapping[str, _Mixed]
 
 class CursorWrapper:
@@ -39,12 +52,12 @@ class CursorWrapper:
     ) -> None: ...
     def execute(
         self,
-        sql: str,
+        sql: _ExecuteQuery,
         params: Sequence[_SQLType] | Mapping[str, _SQLType] | None = ...,
     ) -> None: ...
     def executemany(
         self,
-        sql: str,
+        sql: _ExecuteQuery,
         param_list: Sequence[Sequence[_SQLType] | Mapping[str, _SQLType] | None],
     ) -> None: ...
     # copied over from psycopg2 since Django uses __getattr__ to proxy calls
